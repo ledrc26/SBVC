@@ -5,12 +5,12 @@
 /// Fecha de liberación           : 11/11/2025
 /// Autorizó                      : Josué Sánchez Domínguez
 /// Versión                       : 1.0
-/// Fecha de mantenimiento        :
-/// Folio de mantenimiento        :
-/// Tipo de mantenimiento         :
-/// Descripción del mantenimiento :
-/// Responsable                   :
-/// Revisor                       :
+/// Fecha de mantenimiento        : 18/11/2025
+/// Folio de mantenimiento        : 0003
+/// Tipo de mantenimiento         : Corrección
+/// Descripción del mantenimiento : Se agregaron los BLoC de Store, Recuperar Contraseña y Restablecer Contraseña al listado de proveedores BLoC para su correcta inyección y uso en la aplicación.
+/// Responsable                   : Eduardo de Rosas Carlos
+/// Revisor                       : Josué Sánchez Domínguez
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:sbvc/core/blocs/user_bloc.dart';

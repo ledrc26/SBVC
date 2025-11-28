@@ -75,12 +75,9 @@ class MapBloc extends Bloc<MapEvent, MapState>
             initialCharge: true
           )
         );
-        print('position lat: ${position.latitude}');
-        print('position lat: ${position.longitude}');
       }catch(e)
       {
         emit(state.copyWith(isLocationEnabled: false, initialCharge: false, withPromotions: false));
-        print("Error en FindPosition: $e");
       }
     });
 

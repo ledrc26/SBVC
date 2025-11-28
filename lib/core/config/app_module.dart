@@ -5,67 +5,24 @@
 /// Fecha de liberación           : 11/11/2025
 /// Autorizó                      : Josué Sánchez Domínguez
 /// Versión                       : 1.0
-/// Fecha de mantenimiento        :
-/// Folio de mantenimiento        :
-/// Tipo de mantenimiento         :
-/// Descripción del mantenimiento :
-/// Responsable                   :
-/// Revisor                       :
+/// Fecha de mantenimiento        : 18/11/2025
+/// Folio de mantenimiento        : 0004
+/// Tipo de mantenimiento         : Corrección
+/// Descripción del mantenimiento : Se agregaron los BLoC de Store, Recuperar Contraseña y Restablecer Contraseña al listado de proveedores BLoC para su correcta inyección y uso en la aplicación.
+/// Responsable                   : Eduardo de Rosas Carlos
+/// Revisor                       : Josué Sánchez Domínguez
 
 import 'package:injectable/injectable.dart';
-import 'package:sbvc/core/connection/sharef_pref.dart';
-import 'package:sbvc/core/repositories/user_implement_repsitory.dart';
-import 'package:sbvc/core/repositories/user_repository.dart';
-import 'package:sbvc/core/services/user_service.dart';
-import 'package:sbvc/core/usecases/get_user_session_usecase.dart';
-import 'package:sbvc/core/usecases/save_user_session_usecase.dart';
-import 'package:sbvc/core/usecases/user_usecase.dart';
-import 'package:sbvc/features/auth/business/usecases/auth_usecases.dart';
-import 'package:sbvc/features/auth/business/usecases/login_usecase.dart';
-import 'package:sbvc/core/usecases/logout_usecase.dart';
-import 'package:sbvc/features/auth/business/usecases/recover_pass_usecase.dart';
-import 'package:sbvc/features/auth/business/usecases/register_usecase.dart';
-import 'package:sbvc/features/auth/business/usecases/reset_pass_usecases.dart';
-import 'package:sbvc/features/auth/data/repository/auth_repository.dart';
-import 'package:sbvc/features/auth/data/repository/auth_implementation_repository.dart';
-import 'package:sbvc/features/auth/data/services/auth_service.dart';
-import 'package:sbvc/features/map/business/usecases/create_marker_usecase.dart';
-import 'package:sbvc/features/map/business/usecases/find_position_usecase.dart';
-import 'package:sbvc/features/map/business/usecases/geolocator_usecases.dart';
-import 'package:sbvc/features/map/business/usecases/get_marker_usecase.dart';
-import 'package:sbvc/features/map/business/usecases/info_store_usecase.dart';
-import 'package:sbvc/features/map/business/usecases/map_usecase.dart';
-import 'package:sbvc/features/map/business/usecases/menu_store_usecase.dart';
-import 'package:sbvc/features/map/business/usecases/payment_types_usecase.dart';
-import 'package:sbvc/features/map/business/usecases/filter_usecase.dart';
-import 'package:sbvc/features/map/business/usecases/promotion_usecase.dart';
-import 'package:sbvc/features/map/business/usecases/promotions_store_usecase.dart';
-import 'package:sbvc/features/map/business/usecases/review_store_usecase.dart';
-import 'package:sbvc/features/map/business/usecases/store_usecase.dart';
-import 'package:sbvc/features/map/data/repository/geolocator_repository.dart';
-import 'package:sbvc/features/map/data/repository/geolocator_repository_implementation.dart';
-import 'package:sbvc/features/map/data/repository/map_implementation_repository.dart';
-import 'package:sbvc/features/map/data/repository/map_repository.dart';
-import 'package:sbvc/features/map/data/services/map_service.dart';
-import 'package:sbvc/features/profile/business/usecases/profile_usecase.dart';
-import 'package:sbvc/features/profile/business/usecases/update_profile_usecase.dart';
-import 'package:sbvc/features/profile/data/repository/profile_repository.dart';
-import 'package:sbvc/features/profile/data/repository/profile_repository_implemets.dart';
-import 'package:sbvc/features/profile/data/services/profile_service.dart';
-import 'package:sbvc/features/subscription/business/usecases/account_type_usecase.dart';
-import 'package:sbvc/features/subscription/business/usecases/confirm_payment_usecase.dart';
-import 'package:sbvc/features/subscription/business/usecases/pay_with_paypal_usecase.dart';
-import 'package:sbvc/features/subscription/business/usecases/subscription_usecase.dart';
-import 'package:sbvc/features/subscription/data/repository/subscription_implementation_repository.dart';
-import 'package:sbvc/features/subscription/data/repository/subscription_repository.dart';
-import 'package:sbvc/features/subscription/data/services/subscription_service.dart';
+import 'package:sbvc/core/core_exports.dart';
+import 'package:sbvc/features/auth/auth_exports.dart';
+import 'package:sbvc/features/map/map_exports.dart';
 
 @module
 abstract class AppModule 
 {
 
   @injectable
-  SharefPref get sharefPref => SharefPref();
+  SharedPrefConecction get sharefPref => SharedPrefConecction();
 
   @injectable
   Future<String> get token async

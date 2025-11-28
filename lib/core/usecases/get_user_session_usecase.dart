@@ -18,7 +18,7 @@ class GetUserSessionUsecase
 {
   AuthRepository authRepository;
   GetUserSessionUsecase(this.authRepository);
-  Future<String?> run()
+  Future run()
   {
     return authRepository.getUserSession();
   }

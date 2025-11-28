@@ -5,12 +5,12 @@
 /// Fecha de liberación           : 11/11/2025
 /// Autorizó                      : Josué Sánchez Domínguez
 /// Versión                       : 1.0
-/// Fecha de mantenimiento        :
-/// Folio de mantenimiento        :
-/// Tipo de mantenimiento         :
-/// Descripción del mantenimiento :
-/// Responsable                   :
-/// Revisor                       :
+/// Fecha de mantenimiento        : 17/11/2025
+/// Folio de mantenimiento        : 0001
+/// Tipo de mantenimiento         : Mejora
+/// Descripción del mantenimiento : Se le agregara una barra de búsqueda sobre el mapa junto con un boton para acceder a los filtros los cuales se desplegaran en un dialog y también se le agrera un panel deslizable que mostrara información del negocio de  comida que el usuario elija  
+/// Responsable                   : Eduardo de Rosas Carlos
+/// Revisor                       : Josué Sánchez Domínguez
 
 import 'dart:async';
 import 'package:flutter/material.dart';
