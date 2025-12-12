@@ -14,7 +14,9 @@
 
 import 'package:sbvc/core/core_exports.dart';
 import 'package:sbvc/features/auth/business/usecases/login_usecase.dart';
+import 'package:sbvc/features/auth/business/usecases/recover_pass_usecase.dart';
 import 'package:sbvc/features/auth/business/usecases/register_usecase.dart';
+import 'package:sbvc/features/auth/business/usecases/reset_pass_usecase.dart';
 
 class AuthUsecases 
 {
@@ -22,11 +24,15 @@ class AuthUsecases
   final RegisterUsecase register;
   final SaveUserSessionUsecase saveUserSession;
   final GetUserSessionUsecase getUserSession;
+  final RecoverPassUsecase recoverPassUsecase;
+  final ResetPassUsecases resetPassUsecases;
 
   AuthUsecases({
     required this.login, 
     required this.register, 
     required this.saveUserSession, 
     required this.getUserSession, 
+    required this.recoverPassUsecase,
+    required this.resetPassUsecases,
   });
 }

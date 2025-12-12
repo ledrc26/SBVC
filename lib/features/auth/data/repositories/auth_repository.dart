@@ -20,4 +20,10 @@ abstract class AuthRepository
   Future<Resource> register(UserModel user);
   Future<void> saveUserSession(String authResponse);
   Future<String?> getUserSession();
+  Future<Resource> recoverPass(String email);
+  Future<Resource> resetePass(
+    String token, 
+    String code, 
+    String newPassword,
+  );
 }

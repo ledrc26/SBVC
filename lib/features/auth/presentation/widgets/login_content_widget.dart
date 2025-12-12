@@ -5,12 +5,12 @@
 /// Fecha de liberación           : 04/11/2025
 /// Autorizó                      : Josué Sánchez Domínguez
 /// Versión                       : 1.0
-/// Fecha de mantenimiento        :
-/// Folio de mantenimiento        :
-/// Tipo de mantenimiento         :
-/// Descripción del mantenimiento :
-/// Responsable                   :
-/// Revisor                       :
+/// Fecha de mantenimiento        : 08/12/2025
+/// Folio de mantenimiento        : 0006
+/// Tipo de mantenimiento         : Mejora
+/// Descripción del mantenimiento : Se ajustaron los márgenes y espaciados para mejorar la apariencia en diferentes tamaños de pantalla.
+/// Responsable                   : Eduardo de Rosas Carlos
+/// Revisor                       : Josué Sánchez Domínguez
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -110,6 +110,7 @@ class LoginContentWidget extends StatelessWidget
                   const SizedBox(width: 5),
                   GestureDetector(
                     onTap: () {
+                      Navigator.pushNamed(context, AppRoutes.recoverPass);
                     },
                     child: const Text(
                       "¿Olvidaste tu contraseña?",

@@ -1,5 +1,5 @@
 /// Nombre de la clase            : FilterContentWidget
-/// Descripción de la clase       : Widget que muestra el contenido de los filtros para las stores en el mapa.
+/// Descripción de la clase       : Widget de entrada de texto personalizado. Incluye lógica de validación manual y diseño estandarizado según manual.
 /// Fecha de creación             : 17/11/2025
 /// Elaboró                       : Eduardo de Rosas Carlos
 /// Fecha de liberación           : 17/11/2025
@@ -18,8 +18,8 @@ import 'package:sbvc/core/core_exports.dart';
 import 'package:sbvc/features/map/business/blocs/filter_bloc.dart';
 import 'package:sbvc/features/map/business/events/filter_event.dart';
 import 'package:sbvc/features/map/business/states/filter_state.dart';
-import 'package:sbvc/features/map/business/bloc/payment_type_bloc.dart';
-import 'package:sbvc/features/map/business/state/payment_type_state.dart';
+import 'package:sbvc/features/map/business/blocs/payment_type_bloc.dart';
+import 'package:sbvc/features/map/business/states/payment_type_state.dart';
 import 'package:sbvc/features/map/data/models/payment_type_model.dart';
 
 class FilterContentWidget extends StatefulWidget {
@@ -130,7 +130,13 @@ class _FilterContentWidgetState extends State<FilterContentWidget>
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text('Tipo de Negocio', style: TextStyle(fontWeight: FontWeight.bold, color: Color(0xFF272800))),
+        const Text(
+          'Tipo de Negocio',
+          style: TextStyle(
+            fontWeight: FontWeight.bold,
+            color: Color(0xFF272800),
+          ),
+        ),
         const SizedBox(height: 8),
         Wrap(
           spacing: 8,
@@ -148,7 +154,9 @@ class _FilterContentWidgetState extends State<FilterContentWidget>
               selectedColor: const Color(0xFF3a3a3a),
               checkmarkColor: Colors.white,
               backgroundColor: Colors.grey[200],
-              labelStyle: TextStyle(color: isSelected ? Colors.white : const Color(0xFF3a3a3a)),
+              labelStyle: TextStyle(
+                color: isSelected ? Colors.white : const Color(0xFF3a3a3a),
+              ),
             );
           }).toList(),
         ),
@@ -167,22 +175,26 @@ class _FilterContentWidgetState extends State<FilterContentWidget>
             });
           },
           thumbColor: WidgetStateProperty.resolveWith<Color?>((states) {
-            if (states.contains(WidgetState.selected)) 
-            {
+            if (states.contains(WidgetState.selected)) {
               return const Color(0xFF3a3a3a);
             }
             return null;
           }),
           trackColor: WidgetStateProperty.resolveWith<Color?>((states) {
-            if (states.contains(WidgetState.selected)) 
-            {
+            if (states.contains(WidgetState.selected)) {
               return const Color(0x443a3a3a);
             }
             return null;
           }),
         ),
         const SizedBox(width: 8),
-        const Text('Con facturacion', style: TextStyle(color: Color(0xFF272800), fontWeight: FontWeight.w500)),
+        const Text(
+          'Con facturacion',
+          style: TextStyle(
+            color: Color(0xFF272800),
+            fontWeight: FontWeight.w500,
+          ),
+        ),
       ],
     );
   }
@@ -199,7 +211,13 @@ class _FilterContentWidgetState extends State<FilterContentWidget>
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('Métodos de pago', style: TextStyle(fontWeight: FontWeight.bold, color: Color(0xFF272800))),
+            const Text(
+              'Métodos de pago',
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                color: Color(0xFF272800),
+              ),
+            ),
             const SizedBox(height: 8),
             Wrap(
               spacing: 8,
@@ -240,22 +258,26 @@ class _FilterContentWidgetState extends State<FilterContentWidget>
             });
           },
           thumbColor: WidgetStateProperty.resolveWith<Color?>((states) {
-            if (states.contains(WidgetState.selected)) 
-            {
+            if (states.contains(WidgetState.selected)) {
               return const Color(0xFF3a3a3a);
             }
             return null;
           }),
           trackColor: WidgetStateProperty.resolveWith<Color?>((states) {
-            if (states.contains(WidgetState.selected)) 
-            {
+            if (states.contains(WidgetState.selected)) {
               return const Color(0x443a3a3a);
             }
             return null;
           }),
         ),
         const SizedBox(width: 8),
-        const Text('Solo abiertos ahora', style: TextStyle(color: Color(0xFF272800), fontWeight: FontWeight.w500)),
+        const Text(
+          'Solo abiertos ahora',
+          style: TextStyle(
+            color: Color(0xFF272800),
+            fontWeight: FontWeight.w500,
+          ),
+        ),
       ],
     );
   }

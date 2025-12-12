@@ -27,7 +27,15 @@ class RegisterState extends Equatable
   final BlocFormItem terms;
   final Resource? response;
 
-  const RegisterState({this.name = const BlocFormItem(error: 'Ingresa tu nombre'), this.lastname = const BlocFormItem(error: 'Ingresa tus apellidos'),this.phone = const BlocFormItem(error: 'Ingresa tu telefono'), this.email = const BlocFormItem(error: 'Ingresa el correo electronico'), this.password = const BlocFormItem(error: 'Ingresa la contraseña'), this.terms = const BlocFormItem(value: false ,error: "Debes aceptar los terminos y condiciones"), this.formKey, this.response});
+  const RegisterState({
+    this.name = const BlocFormItem(error: 'Ingresa tu nombre'), 
+    this.lastname = const BlocFormItem(error: 'Ingresa tus apellidos'),
+    this.phone = const BlocFormItem(error: 'Ingresa tu telefono'), 
+    this.email = const BlocFormItem(error: 'Ingresa el correo electronico'), 
+    this.password = const BlocFormItem(error: 'Ingresa la contraseña'), 
+    this.terms = const BlocFormItem(value: false ,error: "Debes aceptar los terminos y condiciones"), 
+    this.formKey, 
+    this.response});
 
   toUser() => UserModel(
     name: name.value,

@@ -46,5 +46,24 @@ class AuthImplementationRepository implements AuthRepository
   {
     await _sharedPref.save('user', token);
   }
+
+ @override
+  Future<Resource> recoverPass(String email) 
+  {
+    return _authService.recoverPass(email);
+  }
   
+  @override
+  Future<Resource> resetePass(
+    String token, 
+    String code, 
+    String newPassword,
+  ) 
+  {
+    return _authService.resetPass(
+      token, 
+      code, 
+      newPassword
+    );
+  } 
 }

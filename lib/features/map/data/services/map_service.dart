@@ -28,7 +28,7 @@ class MapService
   {
     try
     {
-      Uri url = Uri.http(ApiConfig.apiProject, '/${ApiConfig.nameProyect}/public/api/filter/payment-type');
+      Uri url = Uri.http(ApiConfig.apiProject, '/${ApiConfig.projectName}/public/api/filter/payment-type');
 
       Map<String, String> headers = {'Content-Type': 'application/json', 'Authorization': token,};
 
@@ -165,7 +165,7 @@ class MapService
   {
     try
     {
-      Uri url = Uri.http(ApiConfig.apiProject, '/${ApiConfig.nameProyect}/public/api/stores/$storeId/menu');
+      Uri url = Uri.http(ApiConfig.apiProject, '/${ApiConfig.projectName}/public/api/stores/$storeId/menu');
 
       Map<String, String> headers = {'Content-Type': 'application/json', 'Authorization': token};
 
@@ -190,7 +190,7 @@ class MapService
   Future<Resource> verifyStore(int storeId, bool exists, String token) async
   {
     try {
-      Uri url = Uri.http(ApiConfig.apiProject, '/${ApiConfig.nameProyect}/public/api/stores/$storeId/verify');
+      Uri url = Uri.http(ApiConfig.apiProject, '/${ApiConfig.projectName}/public/api/stores/$storeId/verify');
       
       Map<String, String> headers = {'Content-Type': 'application/json', 'Authorization': token};
       
@@ -220,7 +220,7 @@ class MapService
   {
     try
     {
-      Uri url = Uri.http(ApiConfig.apiProject, '/${ApiConfig.nameProyect}/public/api/stores/$storeId/promotions');
+      Uri url = Uri.http(ApiConfig.apiProject, '/${ApiConfig.projectName}/public/api/stores/$storeId/promotions');
 
       Map<String, String> headers = {'Content-Type': 'application/json', 'Authorization': token};
 
@@ -246,7 +246,7 @@ class MapService
   {
     try
     {
-      Uri url = Uri.http(ApiConfig.apiProject, '/${ApiConfig.nameProyect}/public/api/stores/$storeId/reviews');
+      Uri url = Uri.http(ApiConfig.apiProject, '/${ApiConfig.projectName}/public/api/stores/$storeId/reviews');
 
       Map<String, String> headers = 
       {
@@ -275,7 +275,7 @@ class MapService
   {
     try
     {
-      Uri url = Uri.http(ApiConfig.apiProject, '/${ApiConfig.nameProyect}/public/api/stores/$storeId/scores');
+      Uri url = Uri.http(ApiConfig.apiProject, '/${ApiConfig.projectName}/public/api/stores/$storeId/scores');
 
       Map<String, String> headers = {'Content-Type': 'application/json', 'Authorization': token};
 
@@ -305,7 +305,7 @@ class MapService
   {
     try
     {
-      Uri url = Uri.http(ApiConfig.apiProject, '/${ApiConfig.nameProyect}/public/api/stores/$storeId/scores');
+      Uri url = Uri.http(ApiConfig.apiProject, '/${ApiConfig.projectName}/public/api/stores/$storeId/scores');
 
       Map<String, String> headers = 
       {
@@ -338,7 +338,7 @@ class MapService
   {
     try
     {
-      Uri url = Uri.http(ApiConfig.apiProject, '/${ApiConfig.nameProyect}/public/api/stores/$storeId/scores');
+      Uri url = Uri.http(ApiConfig.apiProject, '/${ApiConfig.projectName}/public/api/stores/$storeId/scores');
 
       Map<String, String> headers = {'Content-Type': 'application/json', 'Authorization': token};
 

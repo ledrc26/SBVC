@@ -11,6 +11,12 @@
 /// Descripción del mantenimiento : Se agregaron los BLoC de Store, Recuperar Contraseña y Restablecer Contraseña al listado de proveedores BLoC para su correcta inyección y uso en la aplicación.
 /// Responsable                   : Eduardo de Rosas Carlos
 /// Revisor                       : Josué Sánchez Domínguez
+/// Fecha de mantenimiento        : 08/12/2025
+/// Folio de mantenimiento        : 0007
+/// Tipo de mantenimiento         : Corrección
+/// Descripción del mantenimiento : Se corrigieron las instancias de los casos de uso y repositorios para asegurar que todas las dependencias necesarias sean inyectadas correctamente, evitando errores en tiempo de ejecución relacionados con dependencias no resueltas.
+/// Responsable                   : Eduardo de Rosas Carlos
+/// Revisor                       : Josué Sánchez Domínguez
 
 import 'package:injectable/injectable.dart';
 import 'package:sbvc/core/core_exports.dart';
@@ -49,7 +55,7 @@ abstract class AppModule
   ProfileRepository get profileRepository => ProfileRepositoryImplemets(profileService);
 
   @injectable
-  GeolocatorRepository get geolocatorRepository => GeolocatorRepositoryImplementation();
+  GeolocatorRepository get geolocatorRepository => GeolocatorImplementRepository();
 
   @injectable
   AuthUsecases get authUsecases => AuthUsecases(
@@ -69,8 +75,6 @@ abstract class AppModule
   @injectable
   GeolocatorUsecases get geolocatorUsecases => GeolocatorUsecases(
     findPositionUsecase: FindPositionUsecase(geolocatorRepository),
-    createMarkerUsecase: CreateMarkerUsecase(geolocatorRepository),
-    getMarkerUsecase: GetMarkerUsecase(geolocatorRepository)
   );
 
   @injectable
