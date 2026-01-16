@@ -89,7 +89,6 @@ class LoginContentWidget extends StatelessWidget
               const SizedBox(height: 10),
               DefaultButtonWidget(
                 text: "Iniciar Sesión", 
-                color: const Color(0xffDC6601), 
                 margin: EdgeInsets.zero, 
                 onPressed: () {
                   if (formKey.currentState!.validate()) 
