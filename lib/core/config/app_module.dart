@@ -20,8 +20,25 @@
 
 import 'package:injectable/injectable.dart';
 import 'package:sbvc/core/core_exports.dart';
+import 'package:sbvc/core/repositories/user_implement_repsitory.dart';
+import 'package:sbvc/core/repositories/user_repository.dart';
+import 'package:sbvc/core/services/user_service.dart';
+import 'package:sbvc/core/usecases/logout_usecase.dart';
+import 'package:sbvc/core/usecases/user_usecase.dart';
 import 'package:sbvc/features/auth/auth_exports.dart';
 import 'package:sbvc/features/map/map_exports.dart';
+import 'package:sbvc/features/profile/business/usecases/profile_usecase.dart';
+import 'package:sbvc/features/profile/business/usecases/update_profile_usecase.dart';
+import 'package:sbvc/features/profile/data/repository/profile_repository.dart';
+import 'package:sbvc/features/profile/data/repository/profile_repository_implemets.dart';
+import 'package:sbvc/features/profile/data/services/profile_service.dart';
+import 'package:sbvc/features/subscription/business/usecases/account_type_usecase.dart';
+import 'package:sbvc/features/subscription/business/usecases/confirm_payment_usecase.dart';
+import 'package:sbvc/features/subscription/business/usecases/pay_with_paypal_usecase.dart';
+import 'package:sbvc/features/subscription/business/usecases/subscription_usecase.dart';
+import 'package:sbvc/features/subscription/data/repository/subscription_implementation_repository.dart';
+import 'package:sbvc/features/subscription/data/repository/subscription_repository.dart';
+import 'package:sbvc/features/subscription/data/services/subscription_service.dart';
 
 @module
 abstract class AppModule 

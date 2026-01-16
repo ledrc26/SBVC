@@ -16,7 +16,9 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:sbvc/core/bloc/user_bloc.dart';
 import 'package:sbvc/core/core_exports.dart';
+import 'package:sbvc/core/events/user_event.dart';
 import 'package:sbvc/core/widgets/search_bar_widget.dart';
 import 'package:sbvc/features/home/home_export.dart';
 import 'package:sbvc/features/map/business/blocs/filter_bloc.dart';
@@ -37,14 +39,16 @@ import 'package:sbvc/features/map/presentation/widgets/details_store_widget.dart
 import 'package:sbvc/features/map/presentation/widgets/filter_content_widget.dart';
 import 'package:sbvc/main.dart';
 
-class MapScreen extends StatefulWidget {
+class MapScreen extends StatefulWidget 
+{
   const MapScreen({super.key});
 
   @override
   State<MapScreen> createState() => _MapScreenState();
 }
 
-class _MapScreenState extends State<MapScreen> {
+class _MapScreenState extends State<MapScreen> 
+{
   Timer? _debounce;
   bool stopPromotions = false;
 
@@ -54,13 +58,13 @@ class _MapScreenState extends State<MapScreen> {
   );
 
   @override
-  void initState() {
+  void initState() 
+  {
     super.initState();
-    print('holaaaaaaaaaaaa');
     context.read<MapBloc>().add(MapInitEvent());
     context.read<FilterBloc>().add(FilterInitEvent());
-    WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-      print('mapscreeeeeeeeeeeeeeeeeeeeeeeeeeeeen');
+    WidgetsBinding.instance.addPostFrameCallback((timeStamp) 
+    {
       context.read<MapBloc>().add(FindPosition());
       context.read<StoreBloc>().add(RestartStoreEvent());
     });
@@ -72,15 +76,14 @@ class _MapScreenState extends State<MapScreen> {
     int storeId,
     List<String> idPromotions,
     String userName,
-  ) async {
-    if (promotions.isNotEmpty) {
-      print('entro al metodo para mostrar las promociones $idPromotions');
-      for (var i = 0; i < promotions.length && !stopPromotions; i++) {
-        print(
-          'entro al for para mostrar las promociones ${!idPromotions.contains('${promotions[i].id}')}',
-        );
-        if (!idPromotions.contains('${promotions[i].id}')) {
-          print('promotion name ${promotions[i].heading}');
+  ) async 
+  {
+    if (promotions.isNotEmpty) 
+    {
+      for (var i = 0; i < promotions.length && !stopPromotions; i++) 
+      {
+        if (!idPromotions.contains('${promotions[i].id}')) 
+        {
           await _showImageDialog(
             context,
             promotions[i].imageUrl,
@@ -88,17 +91,17 @@ class _MapScreenState extends State<MapScreen> {
             promotions[i].heading,
             storeId,
           );
-          if (mounted) {
-            context.read<FilterBloc>().add(
-              SavePromotions(promotions[i].id!, userName),
-            );
+          if (mounted) 
+          {
+            context.read<FilterBloc>().add(SavePromotions(promotions[i].id!, userName));
           }
         }
       }
     }
   }
 
-  Set<Marker> _createMarkers(List<StoreModel> stores, int idSelected) {
+  Set<Marker> _createMarkers(List<StoreModel> stores, int idSelected) 
+  {
     return stores.map((store) {
       final double lat = store.lat ?? 0.0;
       final double lng = store.lng ?? 0.0;
@@ -122,7 +125,8 @@ class _MapScreenState extends State<MapScreen> {
     }).toSet();
   }
 
-  void checkUnauthorized(BuildContext context, Resource? response) async {
+  void checkUnauthorized(BuildContext context, Resource? response) async 
+  {
     if (response is Unauthorized) {
       await showErrorAlertWidget(context: context, message: response.message);
       if (context.mounted) {
@@ -137,7 +141,8 @@ class _MapScreenState extends State<MapScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) 
+  {
     return Scaffold(
       body: BlocListener<PaymentTypeBloc, PaymentTypeState>(
         listener: (context, state) {
@@ -155,13 +160,16 @@ class _MapScreenState extends State<MapScreen> {
           listener: (context, state) async {
             checkUnauthorized(context, state.response);
             bool showedPromotions = false;
-            if (state.userName != null) {
+            if (state.userName != null) 
+            {
               context.read<FilterBloc>().add(ReadPromotions(state.userName!));
             }
-            if (state.idPromotions != null) {
-              for (var store in state.stores) {
-                if (store.promotionStoreModel != null &&
-                    store.promotionStoreModel!.isNotEmpty) {
+            if (state.idPromotions != null) 
+            {
+              for (var store in state.stores) 
+              {
+                if (store.promotionStoreModel != null && store.promotionStoreModel!.isNotEmpty) 
+                {
                   showedPromotions = true;
                   await showPromotions(
                     store.promotionStoreModel!,
@@ -171,12 +179,14 @@ class _MapScreenState extends State<MapScreen> {
                     state.userName!,
                   );
                 }
-                if (stopPromotions) {
+                if (stopPromotions) 
+                {
                   break;
                 }
               }
             }
-            if (showedPromotions) {
+            if (showedPromotions) 
+            {
               setState(() {
                 stopPromotions = true;
               });
@@ -189,15 +199,18 @@ class _MapScreenState extends State<MapScreen> {
             child: Stack(
               children: [
                 BlocBuilder<MapBloc, MapState>(
-                  builder: (context, state) {
+                  builder: (context, state) 
+                  {
                     return BlocBuilder<StoreBloc, StoreState>(
                       builder: (context, stateStore) {
                         return BlocBuilder<FilterBloc, FilterState>(
-                          builder: (context, stateFilter) {
+                          builder: (context, stateFilter) 
+                          {
                             int? selectedStoreId = -1;
                             final Resource? responseStore =
                                 stateStore.storeResource;
-                            if (responseStore is Success) {
+                            if (responseStore is Success) 
+                            {
                               selectedStoreId =
                                   (responseStore.data as StoreModel).id;
                             }
@@ -214,17 +227,16 @@ class _MapScreenState extends State<MapScreen> {
                                   myLocationButtonEnabled: false,
                                   markers: markers,
                                   onMapCreated:
-                                      (GoogleMapController controller) {
-                                        if (state.controller != null &&
-                                            !state.controller!.isCompleted) {
+                                      (GoogleMapController controller) 
+                                      {
+                                        if (state.controller != null && !state.controller!.isCompleted) 
+                                        {
                                           state.controller!.complete(
                                             controller,
                                           );
                                         }
-                                        if (stateFilter.controller != null &&
-                                            !stateFilter
-                                                .controller!
-                                                .isCompleted) {
+                                        if (stateFilter.controller != null && !stateFilter.controller!.isCompleted) 
+                                        {
                                           stateFilter.controller!.complete(
                                             controller,
                                           );
@@ -236,23 +248,13 @@ class _MapScreenState extends State<MapScreen> {
                                     );
                                   },
                                   onCameraIdle: () {
-                                    print(
-                                      'pintar el withpromotions: ${state.withPromotions}',
-                                    );
-                                    if (state.initialCharge) {
-                                      context.read<FilterBloc>().add(
-                                        SearchStores(state.withPromotions),
-                                      );
-                                      context.read<MapBloc>().add(
-                                        RestartInitialChargeEvent(),
-                                      );
-                                      context.read<MapBloc>().add(
-                                        WithPromotionsChangeEvent(),
-                                      );
+                                    if (state.initialCharge) 
+                                    {
+                                      context.read<FilterBloc>().add(SearchStores(state.withPromotions));
+                                      context.read<MapBloc>().add(RestartInitialChargeEvent());
+                                      context.read<MapBloc>().add(WithPromotionsChangeEvent(),);
                                     }
-                                    context.read<FilterBloc>().add(
-                                      IsActiveButtonChanged(),
-                                    );
+                                    context.read<FilterBloc>().add(IsActiveButtonChanged());
                                   },
                                 ),
                                 _searchBar(context),
@@ -297,9 +299,11 @@ class _MapScreenState extends State<MapScreen> {
                                     ),
                                   ),
                                 BlocBuilder<StoreBloc, StoreState>(
-                                  builder: (context, stateStore2) {
+                                  builder: (context, stateStore2) 
+                                  {
                                     double bottomMargin = 100.0;
-                                    if (stateStore2.storeResource != null) {
+                                    if (stateStore2.storeResource != null) 
+                                    {
                                       bottomMargin =
                                           MediaQuery.of(context).size.height *
                                           0.21;
@@ -337,8 +341,10 @@ class _MapScreenState extends State<MapScreen> {
                                   },
                                 ),
                                 BlocBuilder<StoreBloc, StoreState>(
-                                  builder: (context, stateStore) {
-                                    if (stateStore.storeResource != null) {
+                                  builder: (context, stateStore) 
+                                  {
+                                    if (stateStore.storeResource != null) 
+                                    {
                                       Resource? resource =
                                           stateStore.storeResource;
                                       return _infoStore(resource);
@@ -356,7 +362,8 @@ class _MapScreenState extends State<MapScreen> {
                 ),
                 BlocBuilder<PaymentTypeBloc, PaymentTypeState>(
                   builder: (context, state) {
-                    if (state.response is Loading) {
+                    if (state.response is Loading) 
+                    {
                       return AbsorbPointer(
                         child: Container(
                           color: Colors.black.withAlpha(123),
@@ -379,7 +386,8 @@ class _MapScreenState extends State<MapScreen> {
     );
   }
 
-  Widget _searchBar(BuildContext context) {
+  Widget _searchBar(BuildContext context) 
+  {
     return Positioned(
       top: 10,
       left: 15,
@@ -417,7 +425,8 @@ class _MapScreenState extends State<MapScreen> {
     );
   }
 
-  void _showFilters(BuildContext context) {
+  void _showFilters(BuildContext context) 
+  {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -489,7 +498,8 @@ class _MapScreenState extends State<MapScreen> {
     );
   }
 
-  Widget _infoStore(Resource? resource) {
+  Widget _infoStore(Resource? resource) 
+  {
     return DraggableScrollableSheet(
       initialChildSize: 0.22,
       minChildSize: 0.22,
@@ -562,7 +572,8 @@ class _MapScreenState extends State<MapScreen> {
     String? storeName,
     String? namePromotion,
     int storeId,
-  ) {
+  ) 
+  {
     return showDialog(
       context: context,
       barrierColor: Colors.black.withAlpha(230),
@@ -675,7 +686,8 @@ class _MapScreenState extends State<MapScreen> {
     );
   }
 
-  void _showErrorDialog(BuildContext context) {
+  void _showErrorDialog(BuildContext context) 
+  {
     showDialog(
       context: context,
       barrierColor: Colors.black.withAlpha(153),
@@ -768,7 +780,8 @@ class _MapScreenState extends State<MapScreen> {
     );
   }
 
-  Widget _buildErrorItem(String text) {
+  Widget _buildErrorItem(String text) 
+  {
     return Row(
       children: [
         const Icon(Icons.check_circle, color: Colors.green, size: 20),

@@ -14,7 +14,7 @@
 
 class ApiConfig
 {
-  static const String apiProject = '192.168.1.138';
+  static const String apiProject = '192.168.1.92';
 
   static const String projectName = 'Comidas3.0';
 }

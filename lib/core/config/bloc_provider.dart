@@ -19,11 +19,12 @@
 /// Revisor                       : Josué Sánchez Domínguez
 
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:sbvc/core/blocs/user_bloc.dart';
+import 'package:sbvc/core/bloc/user_bloc.dart';
 import 'package:sbvc/core/config/injection.dart';
 import 'package:sbvc/core/usecases/logout_usecase.dart';
 import 'package:sbvc/core/usecases/user_usecase.dart';
 import 'package:sbvc/features/auth/auth_exports.dart';
+import 'package:sbvc/features/auth/business/blocs/resete_pass_bloc.dart';
 import 'package:sbvc/features/auth/business/events/register_event.dart';
 import 'package:sbvc/features/home/home_export.dart';
 import 'package:sbvc/features/map/business/blocs/filter_bloc.dart';

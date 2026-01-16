@@ -15,6 +15,9 @@
 import 'package:flutter/material.dart';
 import 'package:sbvc/features/auth/auth_exports.dart';
 import 'package:sbvc/features/home/home_export.dart';
+import 'package:sbvc/features/map/presentation/screen/review_update_screen.dart';
+import 'package:sbvc/features/profile/presentation/screens/profile_info_screen.dart';
+import 'package:sbvc/features/subscription/presentation/screen/payment_screen.dart';
 
 class AppRoutes 
 {
